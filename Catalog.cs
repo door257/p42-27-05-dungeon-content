@@ -43,6 +43,6 @@ public static class Catalog
 
     public static Monster Troll(int x, int y)
     {
-        return new Monster("Тролль", 'T', 18, 5, 1, 12, x, y);
+        return new Monster("Тролль", 't', 11, 5, 1, 12, x, y);
     }
 }
