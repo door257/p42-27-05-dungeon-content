@@ -9,6 +9,7 @@ public class Game
     public FloorItem[] Loot { get; }            // предметы на полу
     public Shop Shop { get; }
     public int Turn { get; private set; }       // сколько ходов сделано
+    public int Kills { get; private set; }      // сколько монстров убил игрок
     public bool IsWon { get; private set; }     // игрок дошёл до выхода
 
     // Игра закончена: победа или игрок погиб.
@@ -32,6 +33,7 @@ public class Game
         if (IsOver)
             return "Игра окончена.";
 
+        int aliveBefore = CountLivingMonsters();
         string word = Commands.Word(line);
         int number = Commands.Number(line);
         string message;
@@ -51,6 +53,9 @@ public class Game
             default: return "Неизвестная команда. Введите help.";
         }
 
+        int aliveAfter = CountLivingMonsters();
+        Kills += aliveBefore - aliveAfter;
+        
         Turn++;
 
         if (!IsWon)
@@ -87,6 +92,21 @@ public class Game
 
         return message;
     }
+
+    private int CountLivingMonsters()
+{
+    int count = 0;
+
+    for (int i = 0; i < Monsters.Length; i++)
+    {
+        if (Monsters[i].IsAlive)
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
 
     // Монстр стоит вплотную к игроку: на соседней клетке сверху, снизу, слева или справа (не по диагонали).
     private bool IsNextToPlayer(Monster monster)
